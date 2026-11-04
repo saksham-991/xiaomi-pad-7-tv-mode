@@ -33,6 +33,7 @@ If you port this to another device, you must change:
 2. Push the script: `adb push tv_mode.sh /data/local/tmp/`
 3. Run it: `adb shell su -c "nohup sh /data/local/tmp/tv_mode.sh > /data/local/tmp/tv_mode.log 2>&1 &"`
 
+> Or just go into this repo's files , click tv_mode.sh , Download the raw_file and adb push it in /data/local/tmp then run the above command(3rd step).
 ## Recovery (If screen goes black and won't turn on) (in adb shell)
 ```bash
 wm size reset
