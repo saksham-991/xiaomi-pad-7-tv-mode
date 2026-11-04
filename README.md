@@ -7,7 +7,7 @@ Turn a rooted Xiaomi Pad 7 (HyperOS) into a TV console.
 When you plug an HDMI cable into the Xiaomi Pad 7, this script automatically:
 1. Detects the external display connection on `card0-DP-1`.
 2. Taps the "Mirror Display" SystemUI prompt.
-3. Forces a 4K portrait resolution (`2160x3840`) and density (`400`).
+3. Forces a 4K portrait resolution (`2160x3840`) and density (`500`).
 4. Bypasses HyperOS's lid sleep behavior using the proprietary `miui_smart_cover_mode` setting.
 5. Kills the internal tablet screen (while keeping HDMI alive) so you can game on the TV.
 
