@@ -1,19 +1,19 @@
 # Xiaomi Pad 7 HDMI TV Mode
 
-Turn a rooted Xiaomi Pad 7 (HyperOS) into a TV console. 
+Turn a rooted Xiaomi Pad 7 (HyperOS) into a Dock-PC. 
 
 
-## 📖 What this does
-When you plug an HDMI cable into the Xiaomi Pad 7, this script automatically:
-1. Detects the external display connection on `card0-DP-1`.
-2. Taps the "Mirror Display" SystemUI prompt.
-3. Forces a 4K portrait resolution (`2160x3840`) and density (`500`).
-4. Bypasses HyperOS's lid sleep behavior using the proprietary `miui_smart_cover_mode` setting.
-5. Kills the internal tablet screen (while keeping HDMI alive) so you can game on the TV.
+## What this does
+After plugging a monitor to the DisplayPort(usb-c) in the tablet, this script automatically does the following:
+1. Detects whether the display is connected ( on `card0-DP-1` ).
+2. Clicks the "Mirror Display" button in SystemUI pop-up.
+3. Forces a 4K resolution (`2160x3840`) and density (`500`).
+4. Bypasses HyperOS's lid sleep behavior using the proprietary `miui_smart_cover_mode` setting so that you can close the lid and still use it like a dock-pc.
+5. Kills the internal tablet screen (while keeping HDMI alive) so you can use it on External Monitor. (sets tablet's built-in screen brightness to zero)
 
-Unplugging the HDMI cable reverts everything back to normal.
+Unplugging the DP(usb-c) cable reverts everything back to normal instantly.
 
-## 🧠 The Reverse Engineering (How it works)
+## How it works
 This script required digging into HyperOS and the Qualcomm DRM subsystem. Here are the specific hurdles solved:
 
 - **The Display Trigger:** Monitored `/sys/class/drm/card0-DP-1/status`. (Note: inotify does not work on this sysfs node, so a 1s polling loop is used).
@@ -21,19 +21,19 @@ This script required digging into HyperOS and the Qualcomm DRM subsystem. Here a
 - **The Lid Bypass:** Simply inhibiting the `SW_LID` input device (`/dev/input/event6`) fails because HyperOS overrides it. The actual fix was forcing `settings put secure miui_smart_cover_mode 0`. 
 - **The Brightness Lock:** Writing `0` to `/sys/class/backlight/panel0-backlight/brightness` gets instantly overwritten by Android's BrightnessService to `8` during `wm size` changes. The script solves this by disabling auto-brightness and running a background "keep-dark" loop that aggressively writes `0` every 300ms.
 
-## 🚨 Important: Device Specific
+## Important: Device Specific
 This script is hardcoded for the **Xiaomi Pad 7 (uke)** on HyperOS. 
 If you port this to another device, you must change:
 - `TAP_X` and `TAP_Y` (use `uiautomator dump` to find your mirror button).
 - `DRM_STATUS` (might be `card0-HDMI-A-1` on other devices).
 - The `miui_smart_cover_mode` setting (may not exist on non-Xiaomi devices).
 
-## 🚀 Installation
+## Installation
 1. Clone this repo.
 2. Push the script: `adb push tv_mode.sh /data/local/tmp/`
 3. Run it: `adb shell su -c "nohup sh /data/local/tmp/tv_mode.sh > /data/local/tmp/tv_mode.log 2>&1 &"`
 
-## 🆘 Recovery (If screen goes black and won't turn on)
+## Recovery (If screen goes black and won't turn on) (in adb shell)
 ```bash
 wm size reset
 wm density reset
