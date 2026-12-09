@@ -1,0 +1,19 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  stubbed-state-machine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v4.2.2, pinned by SHA for reproducibility
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Syntax-check shell scripts
+        run: |
+          sh -n tv_mode.sh
+          sh -n tests/run_tests.sh
+      - name: Stubbed state-machine test (no device required)
+        run: sh tests/run_tests.sh
