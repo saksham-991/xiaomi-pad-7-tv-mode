@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # actions/checkout v4.2.2, pinned by SHA for reproducibility
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      # actions/checkout v4 (latest v4.x), pinned by SHA for reproducibility
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Syntax-check shell scripts
         run: |
           sh -n tv_mode.sh
